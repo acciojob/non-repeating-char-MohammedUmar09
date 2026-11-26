@@ -1,21 +1,15 @@
 function firstNonRepeatedChar(str) {
  // Write your code here
-	let count = 1;
-	let j=1;
-	for(let i=0; i<str.length-1; i++){
-		if(str.charAt(i) == str.charAt(j)){
-			count++;
-		}
-		else{
-			if(count == 1){
-				return str.charAt(i);
+	for(let i=0; i<str.length; i++){
+		let count = 1;
+		for(let j=i+1; j<str.length; j++){
+			if(str.charAt(i) == str.charAt(j)){
+				count++;
 			}
-			count = 1;
 		}
-		j++;
-	}
-	if(count > 1 || str.length==0){
-		return null;
+		if(count == 1){
+			return str.charAt(i);
+		}
 	}
 }
 // const input = prompt("Enter a string");
